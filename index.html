@@ -1567,6 +1567,24 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
   .gallery>div,.gallery img,.btn,.icon-btn,.menu-btn,.navlinks a{transition:none!important}
 }
 
+
+/* Guided invitation experience: clearer venue actions and address hierarchy */
+.venue-card address{font-style:normal;font-size:clamp(15px,1.35vw,17px);line-height:1.8;color:var(--text);margin:18px 0 20px;letter-spacing:.01em}
+.venue-card address .villa-highlight{display:inline-flex;align-items:center;margin:0 0 8px;padding:5px 12px;border:1px solid var(--gold);border-radius:999px;background:rgba(216,184,121,.13);color:var(--gold2);font-size:1.08em;font-weight:700;letter-spacing:.07em}
+.venue-card address .address-lines{display:block;font-weight:500}
+.venue-card .venue-directions-btn,.venue-card .contact-btn{position:relative;isolation:isolate;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;letter-spacing:.01em;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.venue-card .venue-directions-btn{animation:venueActionPulse 3.2s ease-in-out infinite}
+.venue-card .whatsapp-btn{animation:venueActionPulse 3.2s ease-in-out infinite .65s}
+.venue-card .call-btn{animation:venueActionPulse 3.2s ease-in-out infinite 1.3s}
+.venue-card .venue-directions-btn:hover,.venue-card .contact-btn:hover,.venue-card .venue-directions-btn:focus-visible,.venue-card .contact-btn:focus-visible{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 10px 28px rgba(216,184,121,.22);outline:2px solid var(--gold);outline-offset:3px}
+.venue-card .venue-directions-btn:active,.venue-card .contact-btn:active{transform:scale(.98)}
+.venue-card .action-icon{width:19px;height:19px;flex:0 0 19px;display:inline-block}
+.venue-card .contact-note{font-size:14px!important;line-height:1.75!important;color:var(--text)!important;margin-top:16px!important;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(216,184,121,.09);border-radius:0 10px 10px 0}
+.venue-card .arrival-tip{font-size:13px!important;line-height:1.7!important;color:var(--muted)!important;margin-top:10px!important;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
+@keyframes venueActionPulse{0%,72%,100%{box-shadow:0 0 0 0 rgba(216,184,121,0)}82%{box-shadow:0 0 0 5px rgba(216,184,121,.16)}90%{box-shadow:0 0 0 9px rgba(216,184,121,0)}}
+@media(hover:hover){.venue-card .venue-directions-btn:hover,.venue-card .contact-btn:hover{animation:none}}
+@media(max-width:640px){.venue-card address{font-size:16px;line-height:1.85;margin:16px 0 18px}.venue-card .venue-directions-btn,.venue-card .contact-btn{width:100%;min-height:50px;font-size:14px}.venue-card .contact-actions{gap:10px}.venue-card .contact-note{font-size:14px!important}.venue-card .arrival-tip{font-size:13px!important}}
+@media(prefers-reduced-motion:reduce){.venue-card .venue-directions-btn,.venue-card .whatsapp-btn,.venue-card .call-btn{animation:none!important;transition:none!important}}
 </style>
 <!-- Updated: 24 Jan 2027 version, kuthu vilakku hero and clear banana-leaf lunch image -->
 </head>
@@ -1637,11 +1655,11 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
 <div class="venue-card">
 <div class="eyebrow">The venue</div><h3>The Madras<br/>Bungalows</h3>
 <div class="venue-context">SPR City · Binny Mills Project</div>
-<address>Villa C-19, 121, Perambur Barracks Road,<br/>Chennai - 600012.</address>
-<a class="btn primary venue-directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Madras%20Bungalows%2C%20Villa%20C-19%2C%20121%20Perambur%20Barracks%20Road%2C%20Chennai%20600012" rel="noopener" target="_blank">Click here for directions <span aria-hidden="true">↗</span></a>
-<div aria-label="Contact the hosts" class="contact-actions"><a aria-label="Open WhatsApp chat with the family for help or directions" class="btn contact-btn whatsapp-btn" href="https://wa.me/919840297171" rel="noopener" target="_blank"><span aria-hidden="true">◉</span> WhatsApp for help</a><a aria-label="Call the family for help or directions" class="btn contact-btn call-btn" href="tel:+919840297171"><span aria-hidden="true">☎</span> Call the family</a></div>
-<p class="contact-note">For any assistance or directions, please feel free to contact the family.</p>
-<p style="font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px">Tip: Please check the villa number and entrance once you reach the community.</p>
+<address><span class="villa-highlight">VILLA C-19</span><span class="address-lines">121, Perambur Barracks Road,<br/>Chennai - 600012.</span></address>
+<a class="btn primary venue-directions-btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Madras%20Bungalows%2C%20Villa%20C-19%2C%20121%20Perambur%20Barracks%20Road%2C%20Chennai%20600012" rel="noopener" target="_blank"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Tap here for directions</span><span aria-hidden="true">↗</span></a>
+<div aria-label="Contact the hosts" class="contact-actions"><a aria-label="Open WhatsApp chat with the family for help or directions" class="btn contact-btn whatsapp-btn" href="https://wa.me/919840297171" rel="noopener" target="_blank"><svg class="action-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6.2-.5c.1-.2 0-.4 0-.6l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.9 1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2.1.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.1-.3-.2-.6-.4Z"/></svg> WhatsApp for help</a><a aria-label="Call the family for help or directions" class="btn contact-btn call-btn" href="tel:+919840297171"><svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.8L7.7 9.6a16 16 0 0 0 6.7 6.7l1.3-1.3a2 2 0 0 1 1.8-.6l2.8.5a2 2 0 0 1 1.7 2Z"/></svg> Call the family</a></div>
+<p class="contact-note">Need help reaching us? Tap WhatsApp to message the family or Call the family to speak with us.</p>
+<p class="arrival-tip">Arrival tip: Look for <strong>Villa C-19</strong> inside The Madras Bungalows community.</p>
 </div>
 </div>
 </div>
@@ -1732,6 +1750,45 @@ END:VCALENDAR`;
  a.href=url;a.download='Sashikanth-Home-Grahapravesham.ics';a.click();URL.revokeObjectURL(url);
 });
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
+</script>
+
+<script id="invitation-guided-scroll">
+(() => {
+  // Gentle reading-paced progression: hero -> family invitation -> event details -> venue.
+  // Any deliberate visitor interaction cancels the remaining automatic movement.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps = [
+    { id: 'family', delay: 5000 },
+    { id: 'celebration', delay: 18000 },
+    { id: 'venue', delay: 9000 }
+  ];
+  let stepIndex = 0;
+  let timer = null;
+  let programmaticScroll = false;
+  let cancelled = window.scrollY > 12;
+
+  const clearTimer = () => { if (timer !== null) window.clearTimeout(timer); timer = null; };
+  const cancel = () => { cancelled = true; clearTimer(); };
+  const onScroll = () => { if (!programmaticScroll) cancel(); };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
+    window.addEventListener(type, cancel, { passive: true, once: true })
+  );
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const runStep = () => {
+    if (cancelled || stepIndex >= steps.length) return;
+    const step = steps[stepIndex++];
+    const target = document.getElementById(step.id);
+    if (!target) { runStep(); return; }
+    programmaticScroll = true;
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    window.setTimeout(() => { programmaticScroll = false; }, reduceMotion ? 250 : 1500);
+    if (stepIndex < steps.length) {
+      timer = window.setTimeout(runStep, step.delay);
+    }
+  };
+  timer = window.setTimeout(runStep, steps[0].delay);
+})();
 </script>
 </body>
 </html>
