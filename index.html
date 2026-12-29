@@ -1587,9 +1587,10 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
 @media(prefers-reduced-motion:reduce){.venue-card .venue-directions-btn,.venue-card .whatsapp-btn,.venue-card .call-btn{animation:none!important;transition:none!important}}
 
 /* Mobile-first hero refinement and guided reading sequence */
-.hero h1 .hero-intro{display:block;width:fit-content;max-width:100%;margin:0 0 20px;color:var(--text);font-size:.68em;font-weight:700;line-height:1.12;letter-spacing:.055em;text-transform:uppercase;overflow:visible}
-.hero h1 .hero-family-type{display:block;width:fit-content;max-width:100%;white-space:nowrap;overflow:hidden;border-right:2px solid var(--gold);clip-path:inset(0 100% 0 0);animation:heroFamilyType 2.1s steps(22,end) .35s forwards,heroCursorBlink .8s step-end 5}
+.hero h1 .hero-intro{display:block;width:100%;max-width:100%;margin:0 0 20px;color:var(--text);font-size:.78em;font-weight:700;line-height:1.12;letter-spacing:.055em;text-transform:uppercase;overflow:visible}
+.hero h1 .hero-family-type{display:block;width:100%;max-width:100%;white-space:normal;overflow:hidden;border-right:2px solid var(--gold);clip-path:inset(0 100% 0 0);animation:heroFamilyType 2.1s steps(22,end) .35s forwards,heroCursorBlink .8s step-end 5}
 .hero h1 .hero-welcome-reveal{display:block;width:fit-content;opacity:0;transform:translateY(8px);animation:heroWelcomeReveal .75s cubic-bezier(.2,.7,.2,1) 2.55s forwards}
+.hero h1 .hero-grahapravesham-reveal{display:block;font-family:var(--serif)!important;font-size:1em!important;font-weight:500!important;line-height:.9!important;letter-spacing:-.045em!important;color:var(--gold2)!important;text-transform:none!important;margin:0!important;opacity:0;transform:translateY(8px);animation:heroWelcomeReveal .75s cubic-bezier(.2,.7,.2,1) 3.35s forwards}
 @keyframes heroFamilyType{to{clip-path:inset(0 0 0 0);border-right-color:transparent}}
 @keyframes heroCursorBlink{50%{border-right-color:transparent}}
 @keyframes heroWelcomeReveal{to{opacity:1;transform:translateY(0)}}
@@ -1604,8 +1605,10 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
   .hero{min-height:min(850px,calc(100svh - 58px));min-height:790px;align-items:end}
   .hero .hero-inner{padding:42px 0 92px!important;max-width:100%}
   .hero h1{font-size:clamp(50px,13vw,72px)!important;line-height:.94!important;margin-bottom:14px!important}
-  .hero h1 .hero-intro{font-size:clamp(24px,7vw,38px)!important;line-height:1.14!important;letter-spacing:.045em!important;margin-bottom:14px!important;white-space:normal}
-  .hero h1 .hero-family-type{white-space:nowrap;max-width:100%;font-weight:700}
+  .hero h1 .hero-intro{width:100%!important;font-size:clamp(30px,9vw,43px)!important;line-height:1.08!important;letter-spacing:.025em!important;margin-bottom:15px!important;white-space:normal}
+  .hero h1 .hero-family-type{white-space:normal;max-width:100%;font-weight:800;overflow:visible}
+  .hero h1 .hero-welcome-reveal{font-size:.82em!important;letter-spacing:.035em}
+  .hero h1 .hero-grahapravesham-reveal{font-size:1em!important;line-height:.94!important;letter-spacing:-.045em!important;margin-top:0!important}
   .hero-kicker{font-size:9px!important;letter-spacing:.18em!important;margin-bottom:15px!important}
   .hero-sub{font-size:19px!important;line-height:1.35!important;margin-bottom:18px!important;max-width:34ch}
   .hero-date{margin:18px 0 18px!important}
@@ -1615,6 +1618,7 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .hero h1 .hero-family-type{animation:none!important;clip-path:none!important;border:0!important}
   .hero h1 .hero-welcome-reveal{animation:none!important;opacity:1!important;transform:none!important}
+  .hero h1 .hero-grahapravesham-reveal{animation:none!important;opacity:1!important;transform:none!important}
 }
 </style>
 <!-- Updated: 24 Jan 2027 version, kuthu vilakku hero and clear banana-leaf lunch image -->
@@ -1637,7 +1641,7 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
 <div class="hero-image-caption" aria-label="A celebration of home, family and togetherness">A Celebration of Home, Family &amp; Togetherness</div></div>
 <div class="wrap"><div class="hero-inner">
 <div class="hero-kicker eyebrow">A new beginning · A warm welcome</div>
-<h1><span class="hero-intro"><span class="hero-family-type" id="heroFamilyType">The Sashikanth Family</span><span class="hero-welcome-reveal">Welcomes You</span></span>Grahapravesham</h1>
+<h1><span class="hero-intro"><span class="hero-family-type" id="heroFamilyType">The Sashikanth Family</span><span class="hero-welcome-reveal">Welcomes You</span></span><span class="hero-grahapravesham-reveal">Grahapravesham</span></h1>
 <p class="hero-sub">Celebrating a beautiful new beginning, with the blessings of the Almighty and our elders.</p>
 <div class="hero-date"><div class="date-number">24</div><div class="date-meta"><strong>SUNDAY · JANUARY 2027</strong><span>11:00 AM onwards</span></div></div>
 <div class="cta-row"><a class="btn primary directions-btn" href="#venue">Explore the venue <span aria-hidden="true">↓</span></a></div>
