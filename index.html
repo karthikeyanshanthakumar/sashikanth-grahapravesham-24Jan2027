@@ -1664,7 +1664,7 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
 </div>
 </div>
 </section>
-<section class="section" style="padding-top:10px">
+<section class="section" id="moments" style="padding-top:10px">
 <div class="wrap">
 <div class="section-head reveal"><div class="eyebrow">A glimpse of the setting</div><h2>Made for moments together.</h2></div>
 <div class="gallery reveal">
@@ -1754,40 +1754,80 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 <script id="invitation-guided-scroll">
 (() => {
-  // Gentle reading-paced progression: hero -> family invitation -> event details -> venue.
-  // Any deliberate visitor interaction cancels the remaining automatic movement.
+  // Reading-paced mobile journey: hero -> family message -> event -> venue -> moments.
+  // The visitor always has full control. Any touch, scroll, pointer or key action stops automation.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const steps = [
-    { id: 'family', delay: 5000 },
-    { id: 'celebration', delay: 18000 },
-    { id: 'venue', delay: 9000 }
+    { id: 'family', wait: 25000 },       // Family names and invitation message
+    { id: 'celebration', wait: 10000 },  // Date and lunch details
+    { id: 'venue', wait: 10000 },        // Venue, address and contact actions
+    { id: 'moments', wait: 0 }           // Our moments together, final stop
   ];
   let stepIndex = 0;
   let timer = null;
-  let programmaticScroll = false;
+  let frame = null;
   let cancelled = window.scrollY > 12;
+  let programmaticScroll = false;
+  let scrollGuard = null;
 
-  const clearTimer = () => { if (timer !== null) window.clearTimeout(timer); timer = null; };
-  const cancel = () => { cancelled = true; clearTimer(); };
+  const clearPending = () => {
+    if (timer !== null) window.clearTimeout(timer);
+    if (frame !== null) window.cancelAnimationFrame(frame);
+    if (scrollGuard !== null) window.clearTimeout(scrollGuard);
+    timer = frame = scrollGuard = null;
+  };
+  const cancel = () => { cancelled = true; clearPending(); };
   const onScroll = () => { if (!programmaticScroll) cancel(); };
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
     window.addEventListener(type, cancel, { passive: true, once: true })
   );
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  const moveTo = (target, done) => {
+    const startY = window.scrollY;
+    const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 8);
+    const distance = targetY - startY;
+    if (Math.abs(distance) < 8 || reduceMotion) {
+      programmaticScroll = true;
+      window.scrollTo(0, targetY);
+      scrollGuard = window.setTimeout(() => { programmaticScroll = false; }, 350);
+      done();
+      return;
+    }
+    const duration = Math.min(2600, Math.max(1700, Math.abs(distance) * 0.55));
+    const startTime = performance.now();
+    programmaticScroll = true;
+    const animate = now => {
+      if (cancelled) { programmaticScroll = false; return; }
+      const progress = Math.min(1, (now - startTime) / duration);
+      // Smooth ease-in-out, with a gentle finish rather than a sudden jump.
+      const eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      window.scrollTo(0, startY + distance * eased);
+      if (progress < 1) frame = window.requestAnimationFrame(animate);
+      else {
+        frame = null;
+        window.scrollTo(0, targetY);
+        scrollGuard = window.setTimeout(() => { programmaticScroll = false; }, 300);
+        done();
+      }
+    };
+    frame = window.requestAnimationFrame(animate);
+  };
+
   const runStep = () => {
     if (cancelled || stepIndex >= steps.length) return;
     const step = steps[stepIndex++];
     const target = document.getElementById(step.id);
     if (!target) { runStep(); return; }
-    programmaticScroll = true;
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    window.setTimeout(() => { programmaticScroll = false; }, reduceMotion ? 250 : 1500);
-    if (stepIndex < steps.length) {
-      timer = window.setTimeout(runStep, step.delay);
-    }
+    moveTo(target, () => {
+      if (cancelled || stepIndex >= steps.length) return;
+      timer = window.setTimeout(runStep, step.wait);
+    });
   };
-  timer = window.setTimeout(runStep, steps[0].delay);
+  // Give visitors time to view the hero before the first gentle movement.
+  timer = window.setTimeout(runStep, 5000);
 })();
 </script>
 </body>
