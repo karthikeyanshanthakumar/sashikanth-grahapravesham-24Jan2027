@@ -1587,36 +1587,25 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
 @media(prefers-reduced-motion:reduce){.venue-card .venue-directions-btn,.venue-card .whatsapp-btn,.venue-card .call-btn{animation:none!important;transition:none!important}}
 
 /* Mobile-first hero refinement and guided reading sequence */
-.hero h1 span{
-  display:block;
-  width:fit-content;
-  max-width:100%;
-  font-size:.50em;
-  font-weight:700;
-  line-height:1.12;
-  letter-spacing:.075em;
-  text-transform:uppercase;
-  color:var(--text);
-  overflow:hidden;
-  border-right:2px solid var(--gold);
-  white-space:normal;
-  clip-path:inset(0 100% 0 0);
-  animation:heroTypeReveal 2.4s steps(34,end) .35s forwards, heroCursorBlink .8s step-end 6;
-}
-@keyframes heroTypeReveal{to{clip-path:inset(0 0 0 0)}}
-@keyframes heroCursorBlink{50%{border-color:transparent}}
+.hero h1 .hero-intro{display:block;width:fit-content;max-width:100%;margin:0 0 20px;color:var(--text);font-size:.50em;font-weight:700;line-height:1.12;letter-spacing:.055em;text-transform:uppercase;overflow:visible}
+.hero h1 .hero-family-type{display:block;width:fit-content;max-width:100%;white-space:nowrap;overflow:hidden;border-right:2px solid var(--gold);clip-path:inset(0 100% 0 0);animation:heroFamilyType 2.1s steps(22,end) .35s forwards,heroCursorBlink .8s step-end 5}
+.hero h1 .hero-welcome-reveal{display:block;width:fit-content;opacity:0;transform:translateY(8px);animation:heroWelcomeReveal .75s cubic-bezier(.2,.7,.2,1) 2.55s forwards}
+@keyframes heroFamilyType{to{clip-path:inset(0 0 0 0);border-right-color:transparent}}
+@keyframes heroCursorBlink{50%{border-right-color:transparent}}
+@keyframes heroWelcomeReveal{to{opacity:1;transform:translateY(0)}}
 .hero .hero-inner{padding-top:clamp(58px,8vh,100px);padding-bottom:clamp(74px,10vh,108px)}
 .hero .hero-kicker{margin-bottom:18px}
-.hero .hero h1{margin-bottom:16px}
+.hero h1{margin-bottom:16px}
 .hero .hero-sub{margin-bottom:22px}
 .hero .hero-date{margin:22px 0 20px}
 .hero .cta-row{margin-bottom:4px}
-#family-message{scroll-margin-top:14px}
+#family,#family-message,#celebration,#venue,#moments,#wishes,#closing,#footer{scroll-margin-top:14px}
 @media(max-width:700px){
   .hero{min-height:min(850px,calc(100svh - 58px));min-height:790px;align-items:end}
   .hero .hero-inner{padding:42px 0 92px!important;max-width:100%}
   .hero h1{font-size:clamp(50px,13vw,72px)!important;line-height:.94!important;margin-bottom:14px!important}
-  .hero h1 span{font-size:.50em!important;line-height:1.14!important;letter-spacing:.055em!important;margin-bottom:14px!important;max-width:100%}
+  .hero h1 .hero-intro{font-size:.50em!important;line-height:1.14!important;letter-spacing:.045em!important;margin-bottom:14px!important;white-space:normal}
+  .hero h1 .hero-family-type{white-space:nowrap;max-width:100%}
   .hero-kicker{font-size:9px!important;letter-spacing:.18em!important;margin-bottom:15px!important}
   .hero-sub{font-size:19px!important;line-height:1.35!important;margin-bottom:18px!important;max-width:34ch}
   .hero-date{margin:18px 0 18px!important}
@@ -1624,7 +1613,8 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
   .hero .scroll-note{bottom:18px!important;left:18px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero h1 span{animation:none!important;clip-path:none!important;border-right:0!important}
+  .hero h1 .hero-family-type{animation:none!important;clip-path:none!important;border:0!important}
+  .hero h1 .hero-welcome-reveal{animation:none!important;opacity:1!important;transform:none!important}
 }
 </style>
 <!-- Updated: 24 Jan 2027 version, kuthu vilakku hero and clear banana-leaf lunch image -->
@@ -1647,7 +1637,7 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
 <div class="hero-image-caption" aria-label="A celebration of home, family and togetherness">A Celebration of Home, Family &amp; Togetherness</div></div>
 <div class="wrap"><div class="hero-inner">
 <div class="hero-kicker eyebrow">A new beginning · A warm welcome</div>
-<h1><span>The Sashikanth Family<br/>Welcomes You</span>Grahapravesham</h1>
+<h1><span class="hero-intro"><span class="hero-family-type" id="heroFamilyType">The Sashikanth Family</span><span class="hero-welcome-reveal">Welcomes You</span></span>Grahapravesham</h1>
 <p class="hero-sub">Celebrating a beautiful new beginning, with the blessings of the Almighty and our elders.</p>
 <div class="hero-date"><div class="date-number">24</div><div class="date-meta"><strong>SUNDAY · JANUARY 2027</strong><span>11:00 AM onwards</span></div></div>
 <div class="cta-row"><a class="btn primary directions-btn" href="#venue">Explore the venue <span aria-hidden="true">↓</span></a></div>
@@ -1795,72 +1785,60 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 <script id="invitation-guided-scroll">
 (() => {
-  // Reading-paced mobile journey: hero -> family message -> event -> venue -> moments.
-  // The visitor always has full control. Any touch, scroll, pointer or key action stops automation.
+  // Guided mobile journey. Manual interaction always takes priority over automation.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const steps = [
-    { id: 'family', wait: 8000 },          // Family names, 8 seconds
-    { id: 'family-message', wait: 8000 },  // Invitation message, 8 seconds
-    { id: 'celebration', wait: 8000 },     // Date and lunch details, 8 seconds
-    { id: 'venue', wait: 7000 },          // Venue and contact actions, 7 seconds
-    { id: 'moments', wait: 7000 },        // Our moments together, 7 seconds
-    { id: 'wishes', wait: 7000 },         // Family wishes, 7 seconds
-    { id: 'closing', wait: 7000 },        // Closing message and sharing, 7 seconds
-    { id: 'footer', wait: 0 }             // Finish at the footer
+    { id: 'family', wait: 8000 },
+    { id: 'family-message', wait: 8000 },
+    { id: 'celebration', wait: 8000 },
+    { id: 'venue', wait: 7000 },
+    { id: 'moments', wait: 7000 },
+    { id: 'wishes', wait: 7000 },
+    { id: 'closing', wait: 7000 },
+    { id: 'footer', wait: 0 }
   ];
-  let stepIndex = 0;
-  let timer = null;
-  let frame = null;
-  let cancelled = window.scrollY > 12;
-  let programmaticScroll = false;
-  let scrollGuard = null;
-
+  let stepIndex = 0, timer = null, frame = null, cancelled = window.scrollY > 12;
+  let programmaticScroll = false, scrollGuard = null;
   const clearPending = () => {
-    if (timer !== null) window.clearTimeout(timer);
-    if (frame !== null) window.cancelAnimationFrame(frame);
-    if (scrollGuard !== null) window.clearTimeout(scrollGuard);
+    if (timer !== null) clearTimeout(timer);
+    if (frame !== null) cancelAnimationFrame(frame);
+    if (scrollGuard !== null) clearTimeout(scrollGuard);
     timer = frame = scrollGuard = null;
   };
   const cancel = () => { cancelled = true; clearPending(); };
-  const onScroll = () => { if (!programmaticScroll) cancel(); };
-  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
-    window.addEventListener(type, cancel, { passive: true, once: true })
+  // Do not cancel on scroll events: mobile browsers may deliver delayed events from our own RAF scroll.
+  // Direct user intent is detected before their manual movement begins.
+  ['wheel','touchstart','pointerdown','keydown'].forEach(type =>
+    window.addEventListener(type, cancel, { passive: true, once: true, capture: true })
   );
-  window.addEventListener('scroll', onScroll, { passive: true });
-
   const moveTo = (target, done) => {
     const startY = window.scrollY;
-    const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 8);
+    const targetY = Math.max(0, target.getBoundingClientRect().top + startY - 14);
     const distance = targetY - startY;
     if (Math.abs(distance) < 8 || reduceMotion) {
       programmaticScroll = true;
       window.scrollTo(0, targetY);
-      scrollGuard = window.setTimeout(() => { programmaticScroll = false; }, 350);
-      done();
+      scrollGuard = setTimeout(() => { programmaticScroll = false; done(); }, 700);
       return;
     }
-    const duration = Math.min(4200, Math.max(1900, Math.abs(distance) * 0.78));
+    const duration = Math.min(5200, Math.max(2200, Math.abs(distance) * 0.9));
     const startTime = performance.now();
     programmaticScroll = true;
     const animate = now => {
       if (cancelled) { programmaticScroll = false; return; }
       const progress = Math.min(1, (now - startTime) / duration);
-      // Smooth ease-in-out, with a gentle finish rather than a sudden jump.
-      const eased = progress < 0.5
-        ? 4 * progress * progress * progress
-        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      const eased = progress < .5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
       window.scrollTo(0, startY + distance * eased);
-      if (progress < 1) frame = window.requestAnimationFrame(animate);
+      if (progress < 1) frame = requestAnimationFrame(animate);
       else {
         frame = null;
         window.scrollTo(0, targetY);
-        scrollGuard = window.setTimeout(() => { programmaticScroll = false; }, 300);
-        done();
+        // Keep the automation guard active while the browser settles its final scroll events.
+        scrollGuard = setTimeout(() => { programmaticScroll = false; done(); }, 700);
       }
     };
-    frame = window.requestAnimationFrame(animate);
+    frame = requestAnimationFrame(animate);
   };
-
   const runStep = () => {
     if (cancelled || stepIndex >= steps.length) return;
     const step = steps[stepIndex++];
@@ -1868,11 +1846,10 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
     if (!target) { runStep(); return; }
     moveTo(target, () => {
       if (cancelled || stepIndex >= steps.length) return;
-      timer = window.setTimeout(runStep, step.wait);
+      timer = setTimeout(runStep, step.wait);
     });
   };
-  // Give visitors time to view the hero before the first gentle movement.
-  timer = window.setTimeout(runStep, 5000);
+  if (!cancelled) timer = setTimeout(runStep, 5000);
 })();
 </script>
 </body>
