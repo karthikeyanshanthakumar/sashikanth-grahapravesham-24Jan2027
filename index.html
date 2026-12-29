@@ -1587,7 +1587,7 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
 @media(prefers-reduced-motion:reduce){.venue-card .venue-directions-btn,.venue-card .whatsapp-btn,.venue-card .call-btn{animation:none!important;transition:none!important}}
 
 /* Mobile-first hero refinement and guided reading sequence */
-.hero h1 .hero-intro{display:block;width:fit-content;max-width:100%;margin:0 0 20px;color:var(--text);font-size:.50em;font-weight:700;line-height:1.12;letter-spacing:.055em;text-transform:uppercase;overflow:visible}
+.hero h1 .hero-intro{display:block;width:fit-content;max-width:100%;margin:0 0 20px;color:var(--text);font-size:.68em;font-weight:700;line-height:1.12;letter-spacing:.055em;text-transform:uppercase;overflow:visible}
 .hero h1 .hero-family-type{display:block;width:fit-content;max-width:100%;white-space:nowrap;overflow:hidden;border-right:2px solid var(--gold);clip-path:inset(0 100% 0 0);animation:heroFamilyType 2.1s steps(22,end) .35s forwards,heroCursorBlink .8s step-end 5}
 .hero h1 .hero-welcome-reveal{display:block;width:fit-content;opacity:0;transform:translateY(8px);animation:heroWelcomeReveal .75s cubic-bezier(.2,.7,.2,1) 2.55s forwards}
 @keyframes heroFamilyType{to{clip-path:inset(0 0 0 0);border-right-color:transparent}}
@@ -1604,8 +1604,8 @@ a:focus-visible,button:focus-visible,.gallery>div:focus-visible{
   .hero{min-height:min(850px,calc(100svh - 58px));min-height:790px;align-items:end}
   .hero .hero-inner{padding:42px 0 92px!important;max-width:100%}
   .hero h1{font-size:clamp(50px,13vw,72px)!important;line-height:.94!important;margin-bottom:14px!important}
-  .hero h1 .hero-intro{font-size:.50em!important;line-height:1.14!important;letter-spacing:.045em!important;margin-bottom:14px!important;white-space:normal}
-  .hero h1 .hero-family-type{white-space:nowrap;max-width:100%}
+  .hero h1 .hero-intro{font-size:clamp(24px,7vw,38px)!important;line-height:1.14!important;letter-spacing:.045em!important;margin-bottom:14px!important;white-space:normal}
+  .hero h1 .hero-family-type{white-space:nowrap;max-width:100%;font-weight:700}
   .hero-kicker{font-size:9px!important;letter-spacing:.18em!important;margin-bottom:15px!important}
   .hero-sub{font-size:19px!important;line-height:1.35!important;margin-bottom:18px!important;max-width:34ch}
   .hero-date{margin:18px 0 18px!important}
@@ -1791,11 +1791,7 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
     { id: 'family', wait: 8000 },
     { id: 'family-message', wait: 8000 },
     { id: 'celebration', wait: 8000 },
-    { id: 'venue', wait: 7000 },
-    { id: 'moments', wait: 7000 },
-    { id: 'wishes', wait: 7000 },
-    { id: 'closing', wait: 7000 },
-    { id: 'footer', wait: 0 }
+    { id: 'venue', wait: 0 }
   ];
   let stepIndex = 0, timer = null, frame = null, cancelled = window.scrollY > 12;
   let programmaticScroll = false, scrollGuard = null;
